@@ -22,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Проверить YAML каждого SKILL.md
+        run: |
+          npm install --prefix "$RUNNER_TEMP/frontmatter" --ignore-scripts --no-audit --no-fund yaml@2.9.1
+          NODE_PATH="$RUNNER_TEMP/frontmatter/node_modules" node .github/scripts/frontmatter.cjs
+
       # Навыки ссылаются на классы модулей shef.* — берём свежий main каждого,
       # чтобы навык про переименованный класс краснел здесь, а не у пользователя.
       - name: Забрать модули
